@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>测一测你适合养什么品种的猫咪</title>
+<style>
+/* ===== 基础 ===== */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --pink:#FFAF9B;
+  --pink-deep:#FF8E77;
+  --peach:#FFE2D3;
+  --mint:#A9E3D3;
+  --lilac:#D9D3F5;
+  --ink:#3C3849;
+  --ink-2:#7C7589;
+  --line:#EFEBF5;
+  --card:#FFFFFF;
+  --shadow:0 20px 44px -22px rgba(120,104,160,.42);
+}
+html,body{height:100%}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(160deg,#FFF6F0 0%,#FDF5FF 46%,#EEF8F5 100%);
+  background-attachment:fixed;
+  min-height:100vh;
+  line-height:1.6;
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+}
+/* 背景漂浮色块 */
+.blob{position:fixed;border-radius:50%;filter:blur(46px);opacity:.5;pointer-events:none;z-index:0}
+.b1{width:280px;height:280px;background:#FFD3C0;top:-90px;left:-80px}
+.b2{width:240px;height:240px;background:#CFE7FF;bottom:-70px;right:-70px}
+.b3{width:200px;height:200px;background:#D6F2E6;top:42%;right:-90px}
+.wrap{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 18px 40px}
+.screen{display:none}
+.screen.active{display:block;animation:rise .42s cubic-bezier(.22,.8,.3,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ===== 验证码门 ===== */
+.gate{padding:13vh 0 0;text-align:center}
+.gate-icon{font-size:46px;display:inline-block;animation:floaty 3s ease-in-out infinite}
+.gate h2{font-size:23px;font-weight:800;margin:16px 0 8px;letter-spacing:.5px}
+.gtip{font-size:13.5px;color:var(--ink-2);line-height:1.75}
+.codebox{
+  margin:26px auto 0;background:#fff;border-radius:24px;padding:22px 20px 16px;
+  box-shadow:var(--shadow);max-width:340px;
+}
+.codeinput{
+  width:100%;padding:15px 8px;border-radius:16px;border:1.8px solid var(--line);
+  background:#FBFAFE;font-size:25px;letter-spacing:.34em;text-indent:.34em;
+  text-align:center;font-weight:800;color:var(--ink);outline:none;
+  font-family:ui-monospace,Menlo,Consolas,monospace;
+  transition:border-color .2s,background .2s;
+}
+.codeinput::placeholder{color:#DDD7E7;font-weight:500;letter-spacing:.18em;text-indent:.18em}
+.codeinput:focus{border-color:var(--pink);background:#FFFAF7}
+.codeinput.err{border-color:#FF8E9E;background:#FFF4F5;animation:shake .36s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.gbtn{
+  margin-top:13px;width:100%;padding:15px 0;border:none;border-radius:16px;
+  font-size:16px;font-weight:700;color:#fff;letter-spacing:1px;cursor:pointer;
+  background:linear-gradient(135deg,#FFAF9B,#FF8E77 60%,#FF7E9E);
+  box-shadow:0 14px 26px -14px rgba(255,120,110,.8);
+  transition:transform .15s;font-family:inherit;
+}
+.gbtn:active{transform:scale(.97)}
+.gmsg{font-size:12.5px;color:#FF7A8A;height:19px;margin-top:8px;font-weight:600}
+.gfoot{font-size:11.5px;color:#B8B1C4;margin-top:14px;line-height:1.8}
+
+/* ===== 启动页 ===== */
+.start{padding:12vh 0 0;text-align:center}
+.paw{font-size:52px;display:inline-block;animation:floaty 3s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
+.start h1{
+  font-size:30px;line-height:1.35;letter-spacing:.5px;margin:18px 0 0;font-weight:800;
+}
+.start h1 em{
+  font-style:normal;
+  background:linear-gradient(transparent 62%, #FFD9C7 62%);
+  padding:0 4px;
+}
+.sub{color:var(--ink-2);font-size:15px;margin-top:16px;padding:0 8px}
+.meta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.chip{
+  font-size:12.5px;color:#8B8299;background:rgba(255,255,255,.78);
+  border:1px solid var(--line);padding:6px 13px;border-radius:999px;
+}
+.btn-main{
+  margin-top:34px;width:100%;max-width:320px;
+  padding:17px 0;border:none;border-radius:20px;cursor:pointer;
+  font-size:17px;font-weight:700;color:#fff;letter-spacing:1px;
+  background:linear-gradient(135deg,#FFAF9B,#FF8E77 60%,#FF7E9E);
+  box-shadow:0 16px 30px -12px rgba(255,120,110,.72);
+  transition:transform .16s, box-shadow .16s;
+}
+.btn-main:active{transform:scale(.97);box-shadow:0 8px 18px -10px rgba(255,120,110,.7)}
+.tip{font-size:12px;color:#A69FB3;margin-top:14px}
+
+/* ===== 答题页 ===== */
+.qhead{
+  position:sticky;top:0;z-index:6;
+  padding:14px 0 12px;
+  background:linear-gradient(180deg,rgba(255,246,240,.98),rgba(255,246,240,.86) 70%,rgba(255,246,240,0));
+  backdrop-filter:blur(6px);
+}
+.qbar-row{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--ink-2)}
+.qbar-row b{color:var(--pink-deep);font-size:15px}
+.track{height:9px;border-radius:99px;background:#F1EDF7;margin-top:9px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#FFC2B0,#FF9E88 55%,#9FE3D2);transition:width .38s cubic-bezier(.3,.9,.3,1)}
+.qcard{
+  background:var(--card);border-radius:28px;padding:26px 22px 20px;
+  box-shadow:var(--shadow);margin-top:8px;
+}
+.qnum{font-size:12px;letter-spacing:2px;color:#C3BCD0;font-weight:600}
+.qtext{font-size:20px;font-weight:800;line-height:1.5;margin:8px 0 20px}
+.opts{display:flex;flex-direction:column;gap:11px}
+.opt{
+  display:flex;gap:12px;align-items:flex-start;text-align:left;
+  padding:15px 16px;border-radius:18px;cursor:pointer;
+  background:#FBFAFE;border:1.6px solid var(--line);
+  font-size:15.2px;color:#4A4557;line-height:1.55;
+  transition:transform .14s, background .2s, border-color .2s, box-shadow .2s;
+  font-family:inherit;
+}
+.opt:active{transform:scale(.982)}
+.opt .k{
+  flex:0 0 auto;width:24px;height:24px;border-radius:50%;
+  border:1.6px solid #DDD6EA;color:#B7AFC8;font-size:12.5px;font-weight:700;
+  display:grid;place-items:center;transition:all .2s;margin-top:1px;
+}
+.opt:hover{border-color:#FFD3C3;background:#FFFAF7}
+.opt.on{background:#FFF3EC;border-color:var(--pink);box-shadow:0 10px 22px -14px rgba(255,130,110,.8)}
+.opt.on .k{background:var(--pink);border-color:var(--pink);color:#fff}
+.qfoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.link{background:none;border:none;color:#A79FB6;font-size:13.5px;cursor:pointer;font-family:inherit;padding:8px 4px}
+.link:active{color:var(--pink-deep)}
+.link[disabled]{opacity:.35;cursor:default}
+.count{font-size:12.5px;color:#BDB6C9}
+
+/* ===== 结果页 ===== */
+.hero{
+  background:var(--card);border-radius:30px;padding:26px 22px 24px;margin-top:14px;
+  box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:-40% -20% auto -20%;height:220px;
+  background:radial-gradient(closest-side,#FFE7DB,transparent);
+}
+.hero-emoji{font-size:64px;line-height:1;position:relative;animation:pop .5s ease}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.hero-name{font-size:27px;font-weight:900;margin-top:8px;position:relative}
+.hero-name span{font-size:14px;font-weight:600;color:var(--ink-2);display:block;margin-top:4px;letter-spacing:1px}
+.ring{
+  width:118px;height:118px;border-radius:50%;margin:16px auto 4px;display:grid;place-items:center;
+  background:conic-gradient(var(--pink-deep) calc(var(--p)*1%), #F1EDF7 0);
+  position:relative;
+}
+.ring::after{content:"";position:absolute;inset:9px;border-radius:50%;background:#fff}
+.ring i{font-style:normal;position:relative;z-index:1;font-size:25px;font-weight:900;color:var(--pink-deep)}
+.ring i small{font-size:12px;font-weight:700;color:#B8B0C6;display:block;letter-spacing:1px}
+.ring-tip{font-size:12.5px;color:#A9A1B8;margin-top:2px}
+.slogan{
+  margin-top:16px;padding:14px 16px;border-radius:16px;
+  background:linear-gradient(135deg,#FFF6F0,#F5FAF8);
+  font-size:15px;color:#5C5570;font-weight:600;line-height:1.6;
+}
+.block{background:var(--card);border-radius:24px;padding:20px 20px 18px;margin-top:14px;box-shadow:0 12px 30px -22px rgba(120,104,160,.5)}
+.block h3{
+  font-size:14px;letter-spacing:1.5px;color:var(--pink-deep);
+  display:flex;align-items:center;gap:7px;margin-bottom:12px;font-weight:800;
+}
+.block h3::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--pink)}
+.tags{display:flex;flex-wrap:wrap;gap:9px}
+.tag{
+  font-size:13.5px;font-weight:700;color:#6B5A72;
+  background:#FFF2EC;border:1px solid #FFE0D4;border-radius:999px;padding:7px 14px;
+}
+.tag:nth-child(2){background:#EFF9F4;border-color:#D6F0E6;color:#4E7A6C}
+.tag:nth-child(3){background:#F1EFFB;border-color:#E3DEF8;color:#675D93}
+.block p{font-size:14.6px;color:#565064;line-height:1.85}
+.others{display:flex;flex-direction:column;gap:12px}
+.other{background:#FBFAFE;border:1px solid var(--line);border-radius:16px;padding:13px 14px}
+.other b{font-size:14px;color:#4A4557}
+.other span{display:block;font-size:13.4px;color:#7C7589;margin-top:4px;line-height:1.7}
+.alt{display:flex;gap:10px;margin-top:4px;flex-wrap:wrap}
+.alt div{
+  flex:1 1 0;min-width:120px;background:#F8F7FD;border-radius:14px;padding:10px 12px;
+  font-size:13px;color:#6F6880;text-align:center;
+}
+.alt b{display:block;color:#4A4557;font-size:14px;margin-bottom:2px}
+.acts{display:flex;flex-direction:column;gap:11px;margin-top:18px}
+.btn-ghost{
+  width:100%;padding:15px 0;border-radius:18px;border:1.6px solid #E9E4F2;background:#fff;
+  font-size:15.5px;font-weight:700;color:#6B6478;cursor:pointer;font-family:inherit;transition:transform .14s;
+}
+.btn-ghost:active{transform:scale(.98)}
+.btn-share{
+  background:linear-gradient(135deg,#A9E3D3,#8FD6E8 70%,#BFD3FF);color:#2F4C56;
+  border:none;box-shadow:0 14px 26px -14px rgba(120,200,200,.9);
+}
+.foot{text-align:center;font-size:12px;color:#B0A9BC;margin-top:22px;line-height:1.8}
+
+/* ===== 分享弹窗 ===== */
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgba(60,56,73,.55);padding:20px}
+.modal.on{display:grid;animation:rise .3s}
+.modal-in{background:#fff;border-radius:24px;padding:16px;max-width:420px;width:100%;text-align:center}
+.modal-in img{width:100%;border-radius:16px;display:block}
+.modal-in p{font-size:12.5px;color:#A69FB3;margin:10px 0 12px}
+.modal-in .row{display:flex;gap:10px}
+.modal-in button{
+  flex:1;padding:12px 0;border-radius:14px;border:none;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer;
+}
+.m-close{background:#F2EFF8;color:#6B6478}
+.m-save{background:linear-gradient(135deg,#FFAF9B,#FF8E77);color:#fff}
+
+/* 提示条 */
+.toast{
+  position:fixed;left:50%;bottom:8%;transform:translate(-50%,14px);
+  background:rgba(60,56,73,.92);color:#fff;font-size:13.5px;
+  padding:11px 20px;border-radius:999px;opacity:0;pointer-events:none;
+  transition:all .28s;z-index:80;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(min-width:760px){
+  .start{padding-top:14vh}
+  .start h1{font-size:36px}
+  .qtext{font-size:22px}
+  .wrap{padding-bottom:64px}
+}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<div class="wrap">
+
+  <!-- ===== 验证码门 ===== -->
+  <section class="screen active" id="screenGate">
+    <div class="gate">
+      <div class="gate-icon">🔒</div>
+      <h2>请输入验证码</h2>
+      <p class="gtip">输入付款后收到的验证码<br>即可开始你的猫系人格测试</p>
+      <div class="codebox">
+        <input class="codeinput" id="codeInput" type="tel" inputmode="numeric"
+               maxlength="8" placeholder="••••" autocomplete="off" aria-label="验证码">
+        <button class="gbtn" id="btnUnlock">进入测试</button>
+        <div class="gmsg" id="gmsg"></div>
+      </div>
+      <p class="gfoot">注意不要带空格 · 大小写通用<br>本测试仅供娱乐，不构成任何专业建议</p>
+    </div>
+  </section>
+
+  <!-- ===== 启动页 ===== -->
+  <section class="screen" id="screenStart">
+    <div class="start">
+      <div class="paw">🐾</div>
+      <h1>测一测你适合养<br><em>什么品种的猫咪</em></h1>
+      <p class="sub">22道莫名其妙的生活选择题，<br>扒出你身体里住着的那只猫。</p>
+      <div class="meta">
+        <span class="chip">22 道题</span>
+        <span class="chip">约 2 分钟</span>
+        <span class="chip">15 种猫咪</span>
+      </div>
+      <button class="btn-main" id="btnStart">开始测试 →</button>
+      <p class="tip">没有标准答案，凭第一直觉选就好</p>
+    </div>
+  </section>
+
+  <!-- ===== 答题页 ===== -->
+  <section class="screen" id="screenQuiz">
+    <div class="qhead">
+      <div class="qbar-row">
+        <span>猫咪匹配度扫描中…</span>
+        <span><b id="curNum">1</b> / 22</span>
+      </div>
+      <div class="track"><div class="fill" id="fill"></div></div>
+    </div>
+    <div class="qcard">
+      <div class="qnum" id="qnum">QUESTION 01</div>
+      <div class="qtext" id="qtext"></div>
+      <div class="opts" id="opts"></div>
+      <div class="qfoot">
+        <button class="link" id="btnBack">← 上一题</button>
+        <span class="count" id="count">已答 0 题</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 结果页 ===== -->
+  <section class="screen" id="screenResult">
+    <div id="resultBox"></div>
+    <div class="acts">
+      <button class="btn-ghost btn-share" id="btnSaveImg">保存成图片，直接发朋友圈</button>
+      <button class="btn-ghost" id="btnCopy">复制我的专属文案</button>
+      <button class="btn-ghost" id="btnRetry">重新测一次</button>
+    </div>
+    <p class="foot">仅供娱乐 · 养猫之前，请先确认自己能负责它的一生</p>
+  </section>
+
+</div>
+
+<!-- 分享图片弹窗 -->
+<div class="modal" id="modal">
+  <div class="modal-in">
+    <img id="shareImg" alt="我的猫系人格">
+    <p>手机端长按图片保存 · 电脑端右键保存</p>
+    <div class="row">
+      <button class="m-close" id="mClose">关闭</button>
+      <button class="m-save" id="mSave">下载图片</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= 数据：题目 =================
+   每个选项给 6 个维度加分：
+   E 活力 / A 亲密 / Q 脑洞 / R 精致 / T 情绪 / W 独立
+================================================ */
+const QUESTIONS = [
+  {q:"如果把你的一天打包成一份外卖，会是哪一份？",o:[
+    {t:"三菜一汤荤素搭配，米饭刚好一碗",s:{R:2,A:1}},
+    {t:"一整只烤鸡配两瓶可乐，吃到扶墙",s:{E:2,Q:1}},
+    {t:"九宫格小份拼盘，摆盘必须好看",s:{R:2,T:1}},
+    {t:"一份超大份炸物拼盘，快乐就完事",s:{E:2,Q:2}}
+  ]},
+  {q:"窗外突然下起大雨，你的第一反应是？",o:[
+    {t:"太好了，终于有正当理由不出门",s:{T:1,R:1}},
+    {t:"趴在窗边看雨，可以发半小时呆",s:{T:2,R:1}},
+    {t:"立刻拍一段发群里：快看这雨！",s:{A:2,Q:1}},
+    {t:"直接冲出去踩水，淋湿也开心",s:{E:2,Q:1}}
+  ]},
+  {q:"在群聊里，你通常是那个？",o:[
+    {t:"潜水员，默默看完所有消息",s:{W:2,T:1}},
+    {t:"话题发动机，一天能发99+",s:{A:2,E:1}},
+    {t:"只在有人吵起来时出来打圆场",s:{A:2,R:1}},
+    {t:"表情包和抽象梗的批发商",s:{Q:2,A:1}}
+  ]},
+  {q:"周五晚上九点，你多半在？",o:[
+    {t:"已经躺平，被子是我的壳",s:{T:2,R:1}},
+    {t:"还在改第八版方案，改完就睡",s:{E:2,R:1}},
+    {t:"在超市挑水果，认真比对每一颗",s:{R:2,W:1}},
+    {t:"在楼下慢慢散步，顺便看别人遛狗",s:{T:2,W:1}}
+  ]},
+  {q:"你手机相册里存得最多的是？",o:[
+    {t:"食物，尤其是刚上桌那一张",s:{A:1,R:1}},
+    {t:"天空、云、路边的花和猫",s:{R:2,T:2}},
+    {t:"自拍、合照、和朋友的合影",s:{A:2,T:1}},
+    {t:"截图：待办、攻略、表情包",s:{Q:2,W:1}}
+  ]},
+  {q:"走进超市，你最可能干的事是？",o:[
+    {t:"直奔货架，买完就走，绝不闲逛",s:{E:2,W:1}},
+    {t:"挨个看配料表，还要比个价",s:{R:2,Q:1}},
+    {t:"逛着逛着，推车里多了一堆没用的",s:{Q:2,E:1}},
+    {t:"专门去试吃区，能试的都试一遍",s:{A:2,Q:1}}
+  ]},
+  {q:"突然多出三天假，你会？",o:[
+    {t:"睡到自然醒，剩下时间继续睡",s:{T:2,R:1}},
+    {t:"立刻订票，去哪儿都行",s:{E:2,W:2}},
+    {t:"在家收拾房间、洗衣服、换床单",s:{R:2,A:1}},
+    {t:"约人吃饭，三天排得满满当当",s:{A:2,E:2}}
+  ]},
+  {q:"你走进一片没去过的森林，第一件事是？",o:[
+    {t:"深呼吸，站着听风的声音",s:{T:2,W:2}},
+    {t:"找一条小路，看看它通向哪",s:{Q:2,E:1}},
+    {t:"先拍照，这个光线绝了",s:{R:2,A:1}},
+    {t:"开始琢磨：这里会不会有野生动物",s:{Q:2,T:1}}
+  ]},
+  {q:"如果朋友形容你是一种天气，那是？",o:[
+    {t:"阴天，安静但不冷",s:{T:2,W:1}},
+    {t:"大晴天，走到哪儿亮到哪儿",s:{A:2,E:2}},
+    {t:"雷阵雨，来得快去得也快",s:{T:2,E:1}},
+    {t:"秋高气爽，舒服但不黏人",s:{R:2,W:1}}
+  ]},
+  {q:"被人当面夸好看／厉害，你心里在想？",o:[
+    {t:"表面淡定，其实已经开心到转圈",s:{T:2,A:1}},
+    {t:"真的吗？你是不是有事求我",s:{Q:2,W:1}},
+    {t:"谢谢，我也这么觉得",s:{E:1,A:2}},
+    {t:"有点不好意思，赶紧换个话题",s:{T:2,W:1}}
+  ]},
+  {q:"你的社交电量是哪种型号？",o:[
+    {t:"满格，越聊越精神",s:{A:2,E:2}},
+    {t:"两小时耗尽，必须回家充电",s:{W:2,T:1}},
+    {t:"看人，对味了能聊到天亮",s:{A:2,Q:1}},
+    {t:"电量低但我硬撑，不想扫兴",s:{T:2,A:1}}
+  ]},
+  {q:"半夜三点睡不着，你在干嘛？",o:[
+    {t:"刷手机，从美食刷到宇宙未解之谜",s:{Q:2,E:1}},
+    {t:"回想三年前那句说错的话",s:{T:2,R:1}},
+    {t:"干脆起来做点事，反正也睡不着",s:{E:2,W:1}},
+    {t:"躺着闭眼，假装自己已经睡了",s:{T:1,R:2}}
+  ]},
+  {q:"你最拿手的「隐藏技能」是？",o:[
+    {t:"三分钟把乱房间变整齐",s:{R:2,E:1}},
+    {t:"一眼看出谁跟谁关系微妙",s:{Q:2,T:1}},
+    {t:"陌生场合五分钟交到朋友",s:{A:2,E:1}},
+    {t:"一个人待着也完全不觉得无聊",s:{W:2,T:1}}
+  ]},
+  {q:"朋友送你一个新出的电子产品，你？",o:[
+    {t:"不看说明书，直接上手乱按",s:{E:2,Q:2}},
+    {t:"说明书看完才开机，一步步来",s:{R:2,T:1}},
+    {t:"立刻发消息：这个到底怎么用",s:{A:2,Q:1}},
+    {t:"放桌上，等哪天有空再说",s:{W:2,R:1}}
+  ]},
+  {q:"你房间的日常状态更接近？",o:[
+    {t:"东西多，但我清楚每样在哪",s:{Q:2,E:1}},
+    {t:"一切归位，桌面不能有一点灰",s:{R:2,W:1}},
+    {t:"有点乱，但坐着特别舒服",s:{T:1,A:1}},
+    {t:"极简，看着清爽最重要",s:{R:2,W:1}}
+  ]},
+  {q:"排队两小时还没轮到你，你？",o:[
+    {t:"一边排一边跟旁边人聊起来了",s:{A:2,E:1}},
+    {t:"默默刷手机，时间也就过去了",s:{W:1,T:1}},
+    {t:"开始研究这家店到底为什么这么慢",s:{Q:2,R:1}},
+    {t:"忍着，但心里已经演了八百遍",s:{T:2,Q:1}}
+  ]},
+  {q:"如果能变成一件家具，你想当？",o:[
+    {t:"一张大沙发，谁都想躺上来",s:{A:2,T:1}},
+    {t:"一盏落地灯，安静照着角落",s:{T:2,R:2}},
+    {t:"一个抽屉，装满小秘密",s:{Q:2,W:1}},
+    {t:"一张书桌，专门用来干正事",s:{E:2,R:1}}
+  ]},
+  {q:"墙上出现一只不认识的小虫，你？",o:[
+    {t:"尖叫，然后立刻找人帮忙",s:{T:2,A:1}},
+    {t:"冷静拿纸杯扣住，放生窗外",s:{R:2,W:1}},
+    {t:"拍照发群里：谁认识这是什么",s:{Q:2,A:1}},
+    {t:"直接上手，这有什么好怕的",s:{E:2,W:2}}
+  ]},
+  {q:"你理想中的旅行长什么样？",o:[
+    {t:"去山里住几天，最好没信号",s:{W:2,T:2}},
+    {t:"城市漫步，一天走两万步",s:{E:2,Q:1}},
+    {t:"找个海边酒店，躺着看海",s:{T:1,R:1,A:1}},
+    {t:"行程排满，一天打卡八个地方",s:{E:2,A:1}}
+  ]},
+  {q:"有人在你前面插队，你会？",o:[
+    {t:"直接说：不好意思，队尾在后面",s:{E:2,A:1}},
+    {t:"算了，多一个人也没多久",s:{W:1,T:1}},
+    {t:"用眼神盯着他，直到他回头",s:{Q:2,T:2}},
+    {t:"跟旁边人小声吐槽两句",s:{A:2,Q:1}}
+  ]},
+  {q:"加班到深夜回家，你最想做的事是？",o:[
+    {t:"洗个热水澡，然后倒头就睡",s:{R:1,T:1}},
+    {t:"点份宵夜，奖励自己活着回来",s:{E:1,A:1}},
+    {t:"在楼下坐十分钟，先不上楼",s:{T:2,W:2}},
+    {t:"打开电脑继续，反正已经开了头",s:{E:2,R:1}}
+  ]},
+  {q:"选一个 emoji 当自己？",o:[
+    {t:"🐟 摸鱼中，勿扰",s:{T:2,W:1}},
+    {t:"🔥 别惹我，我在燃烧",s:{E:2,T:1}},
+    {t:"🌙 白天睡觉，晚上清醒",s:{W:2,T:2}},
+    {t:"🍬 甜一点，日子好过一点",s:{A:2,R:1}}
+  ]}
+];
+
+/* ================= 数据：15 种猫咪 ================= */
+const BREEDS = [
+  {
+    name:"橘猫", emoji:"🍊", pair:["E","A"],
+    tags:["干饭第一名","社牛但佛系","体重是安全感"],
+    slogan:"我不是胖，我是把快乐存起来了。",
+    fit:"你和橘猫的默契写在脸上：看见好吃的眼睛会亮，看见沙发就想摊。别人在卷，你在把日子过得有滋有味，还顺手把气氛变好了。",
+    others:[
+      ["英短蓝猫","适合情绪稳定、作息规律、喜欢慢慢来的人——家里有个不闹的伙伴，日子会特别踏实。"],
+      ["加菲猫","适合「能躺绝不坐」的人，把懒当作一种生活艺术，谁也不催谁。"]
+    ]
+  },
+  {
+    name:"狸花猫", emoji:"🐯", pair:["E","W"],
+    tags:["野路子高手","机灵鬼","自学成才"],
+    slogan:"别看我随便，我认真起来没对手。",
+    fit:"你身上有股野生智慧：不按套路出牌，但总能解决问题。看起来随性，其实心里有本账，关键时刻比谁都稳。",
+    others:[
+      ["挪威森林猫","适合需要空间、热爱户外、讨厌被安排的人——一起去山里待两天就懂了。"],
+      ["阿比西尼亚猫","适合精力过剩、好奇心按不住、一天不动就难受的人。"]
+    ]
+  },
+  {
+    name:"英短蓝猫", emoji:"🐋", pair:["A","W"],
+    tags:["情绪稳定","慢热靠谱","圆润可爱"],
+    slogan:"我不着急，反正终点都一样。",
+    fit:"你是那种「看着就让人安心」的人。不抢话、不抢功，节奏慢但从不掉链子，别人慌的时候，你还在原地稳稳站着。",
+    others:[
+      ["波斯猫","适合讲究生活质感、慢工出细活、愿意为一张好椅子花钱的人。"],
+      ["折耳猫","适合话不多、脾气好、喜欢安静相处的人。"]
+    ]
+  },
+  {
+    name:"布偶猫", emoji:"🎀", pair:["A","R"],
+    tags:["神仙颜值","粘人精","心软到没边"],
+    slogan:"我这么好看，还这么爱你。",
+    fit:"你对人好是本能，被需要的时候会发光。看起来云淡风轻，其实特别在意身边人的情绪，一句「你怎么了」就能让别人卸下防备。",
+    others:[
+      ["银渐层","适合审美在线、爱拍照、走在路上会被回头看的人。"],
+      ["折耳猫","适合喜欢安静陪伴、不需要热闹也能很甜的人。"]
+    ]
+  },
+  {
+    name:"暹罗猫", emoji:"📣", pair:["A","T"],
+    tags:["话痨本痨","戏精上身","情绪外放"],
+    slogan:"我不是话多，我是有话要说。",
+    fit:"你的情绪是开着的：开心要广播，不爽要说清。别人觉得你热闹，其实你只是不想憋着——这种人身边永远不缺人。",
+    others:[
+      ["斯芬克斯猫","适合脑回路清奇、越奇怪越来劲、还特别需要被爱的人。"],
+      ["橘猫","适合一边喊着减肥一边加个鸡腿的人。"]
+    ]
+  },
+  {
+    name:"美短", emoji:"🐈", pair:["E","R"],
+    tags:["皮实耐造","全能选手","反脆弱"],
+    slogan:"摔一跤？我起身还能再跑两圈。",
+    fit:"你的适应力强得离谱，换环境像换件衣服。哪儿都能活，还活得挺好；别人还在适应，你已经混熟了。",
+    others:[
+      ["缅因猫","适合外表有距离感、内心护崽的人，一开口就破功。"],
+      ["阿比西尼亚猫","适合精力旺盛、兴趣一堆、永远在学新东西的人。"]
+    ]
+  },
+  {
+    name:"加菲猫", emoji:"🛋", pair:["Q","T"],
+    tags:["懒学博士","面瘫本人","内心戏丰富"],
+    slogan:"我不是不想动，是动起来太费电。",
+    fit:"你信奉「能躺着绝不站着」，但脑子从来没停过。表面摆烂，内心小剧场天天上映，还总在关键时刻冒出一句金句。",
+    others:[
+      ["橘猫","适合把「吃」当成正经爱好、快乐阈值很低的人。"],
+      ["英短蓝猫","适合喜欢稳定、讨厌变动、需要一个恒温伙伴的人。"]
+    ]
+  },
+  {
+    name:"波斯猫", emoji:"👑", pair:["R","T"],
+    tags:["生活美学","轻微洁癖","贵气天成"],
+    slogan:"我讲究，不是矫情，是尊重生活。",
+    fit:"你对「质感」有执念：杯子要顺手，光线要刚好，床单必须是那个颜色。别人说你挑剔，其实你只是不肯将就。",
+    others:[
+      ["银渐层","适合把生活过成画报、拍照永远构图在线的人。"],
+      ["布偶猫","适合温柔又好看、还特别愿意照顾人的人。"]
+    ]
+  },
+  {
+    name:"缅因猫", emoji:"🐻", pair:["T","W"],
+    tags:["大只但温柔","保护欲强","自带气场"],
+    slogan:"我很大，但我的心更大。",
+    fit:"你在人群里像一根定海神针：不吵不闹，但谁有事都想找你。外表看着有距离感，靠近了才发现超好说话。",
+    others:[
+      ["狸花猫","适合能扛事、动手能力强、不喜欢麻烦别人的人。"],
+      ["挪威森林猫","适合热爱自由、心里装着一片森林的人。"]
+    ]
+  },
+  {
+    name:"斯芬克斯猫", emoji:"👽", pair:["A","Q"],
+    tags:["外星脑回路","超粘人","限量版"],
+    slogan:"我不是奇怪，我是限量版。",
+    fit:"你的思路和别人不在同一条线上，还偏偏说得很有道理。看起来最酷，其实最需要被爱——只要有人懂你，你能黏人黏到对方求饶。",
+    others:[
+      ["暹罗猫","适合表达欲旺盛、情绪写在脸上、藏不住事的人。"],
+      ["阿比西尼亚猫","适合好奇心过剩、看到新东西必须上手的人。"]
+    ]
+  },
+  {
+    name:"折耳猫", emoji:"🍡", pair:["Q","R"],
+    tags:["乖巧懂事","不争不抢","软乎乎"],
+    slogan:"我不吵，但我在。",
+    fit:"你是那种「相处起来零压力」的人：安静、好脾气，存在感不高，但少了你就觉得哪儿不对。你的温柔不响，却很有分量。",
+    others:[
+      ["布偶猫","适合心软、爱照顾人、见不得别人难过的人。"],
+      ["英短蓝猫","适合喜欢安稳日常、对热闹没兴趣的人。"]
+    ]
+  },
+  {
+    name:"银渐层", emoji:"✨", pair:["R","W"],
+    tags:["氛围感拉满","天生上镜","优雅高冷"],
+    slogan:"我不用说话，站着就是画面。",
+    fit:"你对「好看」有天赋，审美在线得毫不费力。别人忙着解释自己，你只需要出现一下，场面就安静了。",
+    others:[
+      ["波斯猫","适合挑剔、讲究、对细节有执念的生活美学家。"],
+      ["布偶猫","适合甜度高、对亲密关系有需求的人。"]
+    ]
+  },
+  {
+    name:"挪威森林猫", emoji:"🌲", pair:["Q","W"],
+    tags:["自由灵魂","户外派","大尾巴"],
+    slogan:"世界这么大，我得去看看。",
+    fit:"你在室内待久了会闷，需要风和空间。独立不代表冷漠——你只是有自己的地图，愿意同行的人，你会带上。",
+    others:[
+      ["狸花猫","适合生存能力强、关键时刻靠得住的人。"],
+      ["缅因猫","适合外表高冷、内心温柔的大朋友。"]
+    ]
+  },
+  {
+    name:"阿比西尼亚猫", emoji:"🌀", pair:["E","Q"],
+    tags:["电量满格","好奇心炸弹","停不下来"],
+    slogan:"坐下来？我还没玩够。",
+    fit:"你的待办清单永远比假期长，兴趣永远比时间多。闲下来反而慌，动起来才舒服——你是那种「一停下来就浑身不对劲」的人。",
+    others:[
+      ["暹罗猫","适合话多、情绪外露、需要即时回应的人。"],
+      ["美短","适合皮实好养、适应力强、到哪都能玩起来的人。"]
+    ]
+  },
+  {
+    name:"矮脚猫", emoji:"🐾", pair:["E","T"],
+    tags:["憨憨可爱","努力型选手","反差萌"],
+    slogan:"腿短怎么了，我一样能到终点。",
+    fit:"你不算天赋型选手，但特别能扛。别人一步到位，你走两步；等你到的时候，别人还在原地纠结要不要出发。",
+    others:[
+      ["加菲猫","适合把慢生活过明白、不跟任何人比的人。"],
+      ["折耳猫","适合温柔、耐心、喜欢细水长流的人。"]
+    ]
+  }
+];
+
+/* ================= 计分 ================= */
+const DIMS = ["E","A","Q","R","T","W"];
+
+// 各维度的「随机作答基线」，用来抵消题目本身带来的天然偏差
+const BASE = {};
+DIMS.forEach(d=>{ BASE[d]=0; });
+QUESTIONS.forEach(q=>{
+  DIMS.forEach(d=>{
+    let t = 0;
+    q.o.forEach(o=>{ t += (o.s[d]||0); });
+    BASE[d] += t / q.o.length;
+  });
+});
+const TOTBASE = DIMS.reduce((a,d)=>a+BASE[d], 0);
+
+function calcResult(answers){
+  // 1. 累加六个维度的原始分
+  const raw = {}; DIMS.forEach(d=>raw[d]=0);
+  answers.forEach((idx,i)=>{
+    const s = QUESTIONS[i].o[idx].s;
+    for(const k in s) raw[k] = (raw[k]||0) + s[k];
+  });
+
+  // 2. 换算成「相对强度」，并把最强的一项归一为 1
+  const rel = {};
+  DIMS.forEach(d=>{ rel[d] = BASE[d] ? (raw[d]/TOTBASE) / (BASE[d]/TOTBASE) : 1; });
+  const maxRel = Math.max(0.001, ...DIMS.map(d=>rel[d]));
+  const score = {};
+  DIMS.forEach(d=>{ score[d] = rel[d]/maxRel; });
+
+  // 3. 每种猫由两种气质构成，两种都在线就最像
+  const list = BREEDS.map(b=>{
+    const [x,y] = b.pair;
+    const s = score[x] * score[y];
+    // 用三次方拉开差距，让适配度看起来更有区分度
+    const pct = Math.max(70, Math.min(99, Math.round(70 + s*s*s*29)));
+    return {breed:b, score:s, pct};
+  });
+  list.sort((a,b)=> b.score - a.score || b.pct - a.pct);
+  return list; // [0] 是最匹配
+}
+
+/* ================= 状态 ================= */
+const answers = new Array(QUESTIONS.length).fill(null);
+let idx = 0;
+let current = null; // 当前结果
+
+const $ = id => document.getElementById(id);
+const screenGate = $("screenGate");
+const screenStart = $("screenStart"), screenQuiz = $("screenQuiz"), screenResult = $("screenResult");
+
+function show(el){
+  [screenGate,screenStart,screenQuiz,screenResult].forEach(s=>s.classList.remove("active"));
+  el.classList.add("active");
+  window.scrollTo({top:0,behavior:"instant"});
+}
+
+/* ================= 验证码门禁 =================
+   码池只存哈希，页面源码里看不到明文验证码
+================================================ */
+const UNLOCK_KEY = "catTestUnlocked_v1";
+
+function hashCode(s){
+  let x = 0x9e3779b9;
+  const str = "cat#" + s;
+  for(let i=0;i<str.length;i++){
+    x ^= str.charCodeAt(i);
+    x = Math.imul(x, 0x85ebca6b);
+    x ^= x >>> 13;
+  }
+  x = Math.imul(x, 0xc2b2ae35);
+  x ^= x >>> 16;
+  return (x >>> 0).toString(36);
+}
+
+const CODE_HASHES = ["1w8c0d7"];  // 通用码
+
+function shakeCode(){
+  const inp = $("codeInput");
+  inp.classList.remove("err");
+  void inp.offsetWidth;
+  inp.classList.add("err");
+}
+
+function unlock(){
+  const inp = $("codeInput");
+  const msg = $("gmsg");
+  const v = (inp.value || "").replace(/[\s\-]/g, "").toUpperCase();
+
+  if(v.length < 4){ msg.textContent = "请输入完整的验证码"; shakeCode(); return; }
+  if(CODE_HASHES.indexOf(hashCode(v)) > -1){
+    msg.textContent = "";
+    inp.classList.remove("err");
+    try{ localStorage.setItem(UNLOCK_KEY, "1"); }catch(e){}
+    show(screenStart);
+  }else{
+    msg.textContent = "验证码不对，请核对后重试";
+    shakeCode();
+  }
+}
+
+$("btnUnlock").addEventListener("click", unlock);
+$("codeInput").addEventListener("keydown", e=>{ if(e.key === "Enter") unlock(); });
+$("codeInput").addEventListener("input", ()=>{
+  $("gmsg").textContent = "";
+  $("codeInput").classList.remove("err");
+});
+
+/* ================= 答题渲染 ================= */
+function renderQ(){
+  const q = QUESTIONS[idx];
+  $("curNum").textContent = idx+1;
+  $("qnum").textContent = "QUESTION " + String(idx+1).padStart(2,"0");
+  $("qtext").textContent = q.q;
+  $("fill").style.width = ((idx)/QUESTIONS.length*100) + "%";
+
+  const answered = answers.filter(a=>a!==null).length;
+  $("count").textContent = "已答 " + answered + " 题";
+
+  const box = $("opts");
+  box.innerHTML = "";
+  q.o.forEach((o,i)=>{
+    const b = document.createElement("button");
+    b.className = "opt" + (answers[idx]===i ? " on" : "");
+    b.type = "button";
+    b.innerHTML = '<span class="k">' + "ABCD"[i] + '</span><span>' + o.t + '</span>';
+    b.addEventListener("click", ()=> pick(i));
+    box.appendChild(b);
+  });
+
+  $("btnBack").disabled = idx===0;
+  // 卡片重放动画
+  const card = document.querySelector(".qcard");
+  card.style.animation = "none";
+  void card.offsetWidth;
+  card.style.animation = "rise .34s cubic-bezier(.22,.8,.3,1)";
+}
+
+let locking = false;
+function pick(i){
+  if(locking) return;
+  locking = true;
+  answers[idx] = i;
+
+  const nodes = document.querySelectorAll(".opt");
+  nodes.forEach((n,k)=> n.classList.toggle("on", k===i));
+
+  $("fill").style.width = ((idx+1)/QUESTIONS.length*100) + "%";
+  $("count").textContent = "已答 " + answers.filter(a=>a!==null).length + " 题";
+
+  setTimeout(()=>{
+    locking = false;
+    if(idx < QUESTIONS.length-1){
+      idx++;
+      renderQ();
+    }else{
+      finish();
+    }
+  }, 240);
+}
+
+$("btnBack").addEventListener("click", ()=>{
+  if(idx>0){ idx--; renderQ(); }
+});
+
+$("btnStart").addEventListener("click", ()=>{
+  idx = 0;
+  answers.fill(null);
+  show(screenQuiz);
+  renderQ();
+});
+
+/* ================= 出结果 ================= */
+function finish(){
+  const list = calcResult(answers);
+  current = {top:list[0], alts:[list[1],list[2]]};
+  renderResult();
+  show(screenResult);
+}
+
+function renderResult(){
+  const {top,alts} = current;
+  const b = top.breed;
+
+  $("resultBox").innerHTML = `
+    <div class="hero">
+      <div class="hero-emoji">${b.emoji}</div>
+      <div class="hero-name">${b.name}<span>你的猫系人格</span></div>
+      <div class="ring" style="--p:${top.pct}"><i>${top.pct}%<small>适配度</small></i></div>
+      <div class="ring-tip">这相似度，多少有点过分了</div>
+      <div class="slogan">「${b.slogan}」</div>
+    </div>
+
+    <div class="block">
+      <h3>你的个人标签</h3>
+      <div class="tags">${b.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
+    </div>
+
+    <div class="block">
+      <h3>你和${b.name}的适配度</h3>
+      <p>${top.pct}% 匹配。这个数字的意思是：你身上那点说不清的气质，跟它几乎一模一样。<br>不只是「像」，是那种养了之后会被邻居说「你俩真像」的程度。</p>
+      <div class="alt">
+        ${alts.map(a=>`<div><b>${a.breed.emoji} ${a.breed.name}</b>${a.pct}% 备选</div>`).join("")}
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>为什么是它</h3>
+      <p>${b.fit}</p>
+    </div>
+
+    <div class="block">
+      <h3>其他猫咪都在等谁</h3>
+      <div class="others">
+        ${b.others.map(o=>`<div class="other"><b>${o[0]}</b><span>${o[1]}</span></div>`).join("")}
+      </div>
+    </div>
+  `;
+}
+
+/* ================= 复制文案 ================= */
+function shareText(){
+  const {top} = current;
+  const b = top.breed;
+  return `我的猫系人格是「${b.name}」${b.emoji}\n` +
+         `适配度 ${top.pct}%｜${b.tags.join(" · ")}\n` +
+         `「${b.slogan}」\n` +
+         `来测测你适合养什么品种的猫咪 →`;
+}
+
+$("btnCopy").addEventListener("click", async ()=>{
+  const text = shareText();
+  try{
+    await navigator.clipboard.writeText(text);
+    toast("文案已复制，去粘贴吧～");
+  }catch(e){
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    toast("文案已复制，去粘贴吧～");
+  }
+});
+
+/* ================= 生成分享图（原生 canvas，无外部依赖） ================= */
+function makeShareImage(){
+  const {top} = current;
+  const b = top.breed;
+  const W = 750, H = 1080, dpr = 2;
+  const cv = document.createElement("canvas");
+  cv.width = W*dpr; cv.height = H*dpr;
+  const ctx = cv.getContext("2d");
+  ctx.scale(dpr,dpr);
+
+  // 背景
+  const g = ctx.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,"#FFF1E9"); g.addColorStop(.5,"#FBF4FF"); g.addColorStop(1,"#E9F8F3");
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+
+  // 装饰圆
+  ctx.fillStyle = "rgba(255,180,155,.28)";
+  ctx.beginPath(); ctx.arc(90,90,110,0,7); ctx.fill();
+  ctx.fillStyle = "rgba(169,227,211,.30)";
+  ctx.beginPath(); ctx.arc(690,960,130,0,7); ctx.fill();
+
+  // 白卡
+  const pad = 56;
+  roundRect(ctx, pad, 60, W-pad*2, H-140, 40);
+  ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.fill();
+
+  const cx = W/2;
+
+  // 顶部小字
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#B9B2C6";
+  ctx.font = "500 20px 'PingFang SC','Microsoft YaHei',sans-serif";
+  ctx.fillText("我的猫系人格", cx, 140);
+
+  // emoji
+  ctx.font = "88px 'Apple Color Emoji','Segoe UI Emoji',sans-serif";
+  ctx.fillText(b.emoji, cx, 250);
+
+  // 名字
+  ctx.fillStyle = "#3C3849";
+  ctx.font = "800 52px 'PingFang SC','Microsoft YaHei',sans-serif";
+  ctx.fillText(b.name, cx, 330);
+
+  // 适配度
+  ctx.fillStyle = "#FF8E77";
+  ctx.font = "800 34px 'PingFang SC','Microsoft YaHei',sans-serif";
+  ctx.fillText("适配度 " + top.pct + "%", cx, 386);
+
+  // 进度条
+  const bw = 420, bx = cx-bw/2, by = 416;
+  roundRect(ctx, bx, by, bw, 14, 7); ctx.fillStyle="#F1EDF7"; ctx.fill();
+  roundRect(ctx, bx, by, bw*top.pct/100, 14, 7);
+  const bg2 = ctx.createLinearGradient(bx,0,bx+bw,0);
+  bg2.addColorStop(0,"#FFC2B0"); bg2.addColorStop(1,"#9FE3D2");
+  ctx.fillStyle = bg2; ctx.fill();
+
+  // 标签
+  let ty = 486;
+  ctx.font = "700 24px 'PingFang SC','Microsoft YaHei',sans-serif";
+  const tagW = b.tags.map(t=> ctx.measureText(t).width + 44);
+  const totalW = tagW.reduce((a,c)=>a+c,0) + 16*(b.tags.length-1);
+  let tx = cx - totalW/2;
+  b.tags.forEach((t,i)=>{
+    roundRect(ctx, tx, ty-30, tagW[i], 46, 23);
+    ctx.fillStyle = "#FFF2EC"; ctx.fill();
+    ctx.fillStyle = "#8A6B60";
+    ctx.textAlign = "center";
+    ctx.fillText(t, tx+tagW[i]/2, ty+2);
+    tx += tagW[i]+16;
+  });
+
+  // slogan
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#5C5570";
+  ctx.font = "600 28px 'PingFang SC','Microsoft YaHei',sans-serif";
+  wrapText(ctx, "「"+b.slogan+"」", cx, 600, 500, 46);
+
+  // 分割线
+  ctx.strokeStyle = "#EFEBF5"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(120, 730); ctx.lineTo(W-120, 730); ctx.stroke();
+
+  // 三行亮点
+  ctx.fillStyle = "#7C7589";
+  ctx.font = "500 25px 'PingFang SC','Microsoft YaHei',sans-serif";
+  ctx.fillText("22 道题扒出的我，居然真是这样", cx, 790);
+  ctx.fillStyle = "#A9A1B8";
+  ctx.font = "500 23px 'PingFang SC','Microsoft YaHei',sans-serif";
+  ctx.fillText("你呢？测测你适合养什么品种的猫咪", cx, 838);
+
+  // 底部
+  ctx.fillStyle = "#C6BFD2";
+  ctx.font = "500 20px 'PingFang SC','Microsoft YaHei',sans-serif";
+  ctx.fillText("仅供娱乐 · 养猫前请先确认能负责它的一生", cx, 936);
+
+  return cv.toDataURL("image/png");
+}
+
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+
+function wrapText(ctx, text, cx, y, maxW, lh){
+  const chars = text.split("");
+  let line = "", yy = y;
+  chars.forEach(ch=>{
+    const test = line + ch;
+    if(ctx.measureText(test).width > maxW && line){
+      ctx.fillText(line, cx, yy);
+      line = ch; yy += lh;
+    }else{
+      line = test;
+    }
+  });
+  if(line) ctx.fillText(line, cx, yy);
+}
+
+$("btnSaveImg").addEventListener("click", ()=>{
+  if(!current) return;
+  const url = makeShareImage();
+  $("shareImg").src = url;
+  $("modal").classList.add("on");
+});
+$("mClose").addEventListener("click", ()=> $("modal").classList.remove("on"));
+$("modal").addEventListener("click", e=>{ if(e.target.id==="modal") $("modal").classList.remove("on"); });
+$("mSave").addEventListener("click", ()=>{
+  const {top} = current;
+  const a = document.createElement("a");
+  a.href = $("shareImg").src;
+  a.download = "我的猫系人格-" + top.breed.name + ".png";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  toast("已保存，去相册看看～");
+});
+
+/* ================= 重新测试 ================= */
+$("btnRetry").addEventListener("click", ()=>{
+  idx = 0; answers.fill(null); current = null;
+  show(screenStart);
+});
+
+/* ================= 轻提示 ================= */
+let toastTimer = null;
+function toast(msg){
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove("on"), 1800);
+}
+
+/* ================= 启动：已解锁过就直接进标题页 ================= */
+(function(){
+  let ok = false;
+  try{ ok = localStorage.getItem(UNLOCK_KEY) === "1"; }catch(e){}
+  if(ok) show(screenStart);
+})();
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>测一测你适合养什么品种的猫咪</title>
+<style>
+/* ===== 基础 ===== */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --pink:#FFAF9B;
+  --pink-deep:#FF8E77;
+  --peach:#FFE2D3;
+  --mint:#A9E3D3;
+  --lilac:#D9D3F5;
+  --ink:#3C3849;
+  --ink-2:#7C7589;
+  --line:#EFEBF5;
+  --card:#FFFFFF;
+  --shadow:0 20px 44px -22px rgba(120,104,160,.42);
+}
+html,body{height:100%}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(160deg,#FFF6F0 0%,#FDF5FF 46%,#EEF8F5 100%);
+  background-attachment:fixed;
+  min-height:100vh;
+  line-height:1.6;
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+}
+/* 背景漂浮色块 */
+.blob{position:fixed;border-radius:50%;filter:blur(46px);opacity:.5;pointer-events:none;z-index:0}
+.b1{width:280px;height:280px;background:#FFD3C0;top:-90px;left:-80px}
+.b2{width:240px;height:240px;background:#CFE7FF;bottom:-70px;right:-70px}
+.b3{width:200px;height:200px;background:#D6F2E6;top:42%;right:-90px}
+.wrap{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 18px 40px}
+.screen{display:none}
+.screen.active{display:block;animation:rise .42s cubic-bezier(.22,.8,.3,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ===== 验证码门 ===== */
+.gate{padding:13vh 0 0;text-align:center}
+.gate-icon{font-size:46px;display:inline-block;animation:floaty 3s ease-in-out infinite}
+.gate h2{font-size:23px;font-weight:800;margin:16px 0 8px;letter-spacing:.5px}
+.gtip{font-size:13.5px;color:var(--ink-2);line-height:1.75}
+.codebox{
+  margin:26px auto 0;background:#fff;border-radius:24px;padding:22px 20px 16px;
+  box-shadow:var(--shadow);max-width:340px;
+}
+.codeinput{
+  width:100%;padding:15px 8px;border-radius:16px;border:1.8px solid var(--line);
+  background:#FBFAFE;font-size:25px;letter-spacing:.34em;text-indent:.34em;
+  text-align:center;font-weight:800;color:var(--ink);outline:none;
+  font-family:ui-monospace,Menlo,Consolas,monospace;
+  transition:border-color .2s,background .2s;
+}
+.codeinput::placeholder{color:#DDD7E7;font-weight:500;letter-spacing:.18em;text-indent:.18em}
+.codeinput:focus{border-color:var(--pink);background:#FFFAF7}
+.codeinput.err{border-color:#FF8E9E;background:#FFF4F5;animation:shake .36s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.gbtn{
+  margin-top:13px;width:100%;padding:15px 0;border:none;border-radius:16px;
+  font-size:16px;font-weight:700;color:#fff;letter-spacing:1px;cursor:pointer;
+  background:linear-gradient(135deg,#FFAF9B,#FF8E77 60%,#FF7E9E);
+  box-shadow:0 14px 26px -14px rgba(255,120,110,.8);
+  transition:transform .15s;font-family:inherit;
+}
+.gbtn:active{transform:scale(.97)}
+.gmsg{font-size:12.5px;color:#FF7A8A;height:19px;margin-top:8px;font-weight:600}
+.gfoot{font-size:11.5px;color:#B8B1C4;margin-top:14px;line-height:1.8}
+
+/* ===== 启动页 ===== */
+.start{padding:12vh 0 0;text-align:center}
+.paw{font-size:52px;display:inline-block;animation:floaty 3s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
+.start h1{
+  font-size:30px;line-height:1.35;letter-spacing:.5px;margin:18px 0 0;font-weight:800;
+}
+.start h1 em{
+  font-style:normal;
+  background:linear-gradient(transparent 62%, #FFD9C7 62%);
+  padding:0 4px;
+}
+.sub{color:var(--ink-2);font-size:15px;margin-top:16px;padding:0 8px}
+.meta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.chip{
+  font-size:12.5px;color:#8B8299;background:rgba(255,255,255,.78);
+  border:1px solid var(--line);padding:6px 13px;border-radius:999px;
+}
+.btn-main{
+  margin-top:34px;width:100%;max-width:320px;
+  padding:17px 0;border:none;border-radius:20px;cursor:pointer;
+  font-size:17px;font-weight:700;color:#fff;letter-spacing:1px;
+  background:linear-gradient(135deg,#FFAF9B,#FF8E77 60%,#FF7E9E);
+  box-shadow:0 16px 30px -12px rgba(255,120,110,.72);
+  transition:transform .16s, box-shadow .16s;
+}
+.btn-main:active{transform:scale(.97);box-shadow:0 8px 18px -10px rgba(255,120,110,.7)}
+.tip{font-size:12px;color:#A69FB3;margin-top:14px}
+
+/* ===== 答题页 ===== */
+.qhead{
+  position:sticky;top:0;z-index:6;
+  padding:14px 0 12px;
+  background:linear-gradient(180deg,rgba(255,246,240,.98),rgba(255,246,240,.86) 70%,rgba(255,246,240,0));
+  backdrop-filter:blur(6px);
+}
+.qbar-row{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--ink-2)}
+.qbar-row b{color:var(--pink-deep);font-size:15px}
+.track{height:9px;border-radius:99px;background:#F1EDF7;margin-top:9px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#FFC2B0,#FF9E88 55%,#9FE3D2);transition:width .38s cubic-bezier(.3,.9,.3,1)}
+.qcard{
+  background:var(--card);border-radius:28px;padding:26px 22px 20px;
+  box-shadow:var(--shadow);margin-top:8px;
+}
+.qnum{font-size:12px;letter-spacing:2px;color:#C3BCD0;font-weight:600}
+.qtext{font-size:20px;font-weight:800;line-height:1.5;margin:8px 0 20px}
+.opts{display:flex;flex-direction:column;gap:11px}
+.opt{
+  display:flex;gap:12px;align-items:flex-start;text-align:left;
+  padding:15px 16px;border-radius:18px;cursor:pointer;
+  background:#FBFAFE;border:1.6px solid var(--line);
+  font-size:15.2px;color:#4A4557;line-height:1.55;
+  transition:transform .14s, background .2s, border-color .2s, box-shadow .2s;
+  font-family:inherit;
+}
+.opt:active{transform:scale(.982)}
+.opt .k{
+  flex:0 0 auto;width:24px;height:24px;border-radius:50%;
+  border:1.6px solid #DDD6EA;color:#B7AFC8;font-size:12.5px;font-weight:700;
+  display:grid;place-items:center;transition:all .2s;margin-top:1px;
+}
+.opt:hover{border-color:#FFD3C3;background:#FFFAF7}
+.opt.on{background:#FFF3EC;border-color:var(--pink);box-shadow:0 10px 22px -14px rgba(255,130,110,.8)}
+.opt.on .k{background:var(--pink);border-color:var(--pink);color:#fff}
+.qfoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.link{background:none;border:none;color:#A79FB6;font-size:13.5px;cursor:pointer;font-family:inherit;padding:8px 4px}
+.link:active{color:var(--pink-deep)}
+.link[disabled]{opacity:.35;cursor:default}
+.count{font-size:12.5px;color:#BDB6C9}
+
+/* ===== 结果页 ===== */
+.hero{
+  background:var(--card);border-radius:30px;padding:26px 22px 24px;margin-top:14px;
+  box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:-40% -20% auto -20%;height:220px;
+  background:radial-gradient(closest-side,#FFE7DB,transparent);
+}
+.hero-emoji{font-size:64px;line-height:1;position:relative;animation:pop .5s ease}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.hero-name{font-size:27px;font-weight:900;margin-top:8px;position:relative}
+.hero-name span{font-size:14px;font-weight:600;color:var(--ink-2);display:block;margin-top:4px;letter-spacing:1px}
+.ring{
+  width:118px;height:118px;border-radius:50%;margin:16px auto 4px;display:grid;place-items:center;
+  background:conic-gradient(var(--pink-deep) calc(var(--p)*1%), #F1EDF7 0);
+  position:relative;
+}
+.ring::after{content:"";position:absolute;inset:9px;border-radius:50%;background:#fff}
+.ring i{font-style:normal;position:relative;z-index:1;font-size:25px;font-weight:900;color:var(--pink-deep)}
+.ring i small{font-size:12px;font-weight:700;color:#B8B0C6;display:block;letter-spacing:1px}
+.ring-tip{font-size:12.5px;color:#A9A1B8;margin-top:2px}
+.slogan{
+  margin-top:16px;padding:14px 16px;border-radius:16px;
+  background:linear-gradient(135deg,#FFF6F0,#F5FAF8);
+  font-size:15px;color:#5C5570;font-weight:600;line-height:1.6;
+}
+.block{background:var(--card);border-radius:24px;padding:20px 20px 18px;margin-top:14px;box-shadow:0 12px 30px -22px rgba(120,104,160,.5)}
+.block h3{
+  font-size:14px;letter-spacing:1.5px;color:var(--pink-deep);
+  display:flex;align-items:center;gap:7px;margin-bottom:12px;font-weight:800;
+}
+.block h3::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--pink)}
+.tags{display:flex;flex-wrap:wrap;gap:9px}
+.tag{
+  font-size:13.5px;font-weight:700;color:#6B5A72;
+  background:#FFF2EC;border:1px solid #FFE0D4;border-radius:999px;padding:7px 14px;
+}
+.tag:nth-child(2){background:#EFF9F4;border-color:#D6F0E6;color:#4E7A6C}
+.tag:nth-child(3){background:#F1EFFB;border-color:#E3DEF8;color:#675D93}
+.block p{font-size:14.6px;color:#565064;line-height:1.85}
+.others{display:flex;flex-direction:column;gap:12px}
+.other{background:#FBFAFE;border:1px solid var(--line);border-radius:16px;padding:13px 14px}
+.other b{font-size:14px;color:#4A4557}
+.other span{display:block;font-size:13.4px;color:#7C7589;margin-top:4px;line-height:1.7}
+.alt{display:flex;gap:10px;margin-top:4px;flex-wrap:wrap}
+.alt div{
+  flex:1 1 0;min-width:120px;background:#F8F7FD;border-radius:14px;padding:10px 12px;
+  font-size:13px;color:#6F6880;text-align:center;
+}
+.alt b{display:block;color:#4A4557;font-size:14px;margin-bottom:2px}
+.acts{display:flex;flex-direction:column;gap:11px;margin-top:18px}
+.btn-ghost{
+  width:100%;padding:15px 0;border-radius:18px;border:1.6px solid #E9E4F2;background:#fff;
+  font-size:15.5px;font-weight:700;color:#6B6478;cursor:pointer;font-family:inherit;transition:transform .14s;
+}
+.btn-ghost:active{transform:scale(.98)}
+.btn-share{
+  background:linear-gradient(135deg,#A9E3D3,#8FD6E8 70%,#BFD3FF);color:#2F4C56;
+  border:none;box-shadow:0 14px 26px -14px rgba(120,200,200,.9);
+}
+.foot{text-align:center;font-size:12px;color:#B0A9BC;margin-top:22px;line-height:1.8}
+
+/* ===== 分享弹窗 ===== */
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgba(60,56,73,.55);padding:20px}
+.modal.on{display:grid;animation:rise .3s}
+.modal-in{background:#fff;border-radius:24px;padding:16px;max-width:420px;width:100%;text-align:center}
+.modal-in img{width:100%;border-radius:16px;display:block}
+.modal-in p{font-size:12.5px;color:#A69FB3;margin:10px 0 12px}
+.modal-in .row{display:flex;gap:10px}
+.modal-in button{
+  flex:1;padding:12px 0;border-radius:14px;border:none;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer;
+}
+.m-close{background:#F2EFF8;color:#6B6478}
+.m-save{background:linear-gradient(135deg,#FFAF9B,#FF8E77);color:#fff}
+
+/* 提示条 */
+.toast{
+  position:fixed;left:50%;bottom:8%;transform:translate(-50%,14px);
+  background:rgba(60,56,73,.92);color:#fff;font-size:13.5px;
+  padding:11px 20px;border-radius:999px;opacity:0;pointer-events:none;
+  transition:all .28s;z-index:80;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(min-width:760px){
+  .start{padding-top:14vh}
+  .start h1{font-size:36px}
+  .qtext{font-size:22px}
+  .wrap{padding-bottom:64px}
+}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<div class="wrap">
+
+  <!-- ===== 验证码门 ===== -->
+  <section class="screen active" id="screenGate">
+    <div class="gate">
+      <div class="gate-icon">🔒</div>
+      <h2>请输入验证码</h2>
+      <p class="gtip">输入付款后收到的验证码<br>即可开始你的猫系人格测试</p>
+      <div class="codebox">
+        <input class="codeinput" id="codeInput" type="tel" inputmode="numeric"
+               maxlength="8" placeholder="••••" autocomplete="off" aria-label="验证码">
+        <button class="gbtn" id="btnUnlock">进入测试</button>
+        <div class="gmsg" id="gmsg"></div>
+      </div>
+      <p class="gfoot">注意不要带空格 · 大小写通用<br>本测试仅供娱乐，不构成任何专业建议</p>
+    </div>
+  </section>
+
+  <!-- ===== 启动页 ===== -->
+  <section class="screen" id="screenStart">
+    <div class="start">
+      <div class="paw">🐾</div>
+      <h1>测一测你适合养<br><em>什么品种的猫咪</em></h1>
+      <p class="sub">22道莫名其妙的生活选择题，<br>扒出你身体里住着的那只猫。</p>
+      <div class="meta">
+        <span class="chip">22 道题</span>
+        <span class="chip">约 2 分钟</span>
+        <span class="chip">15 种猫咪</span>
+      </div>
+      <button class="btn-main" id="btnStart">开始测试 →</button>
+      <p class="tip">没有标准答案，凭第一直觉选就好</p>
+    </div>
+  </section>
+
+  <!-- ===== 答题页 ===== -->
+  <section class="screen" id="screenQuiz">
+    <div class="qhead">
+      <div class="qbar-row">
+        <span>猫咪匹配度扫描中…</span>
+        <span><b id="curNum">1</b> / 22</span>
+      </div>
+      <div class="track"><div class="fill" id="fill"></div></div>
+    </div>
+    <div class="qcard">
+      <div class="qnum" id="qnum">QUESTION 01</div>
+      <div class="qtext" id="qtext"></div>
+      <div class="opts" id="opts"></div>
+      <div class="qfoot">
+        <button class="link" id="btnBack">← 上一题</button>
+        <span class="count" id="count">已答 0 题</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 结果页 ===== -->
+  <section class="screen" id="screenResult">
+    <div id="resultBox"></div>
+    <div class="acts">
+      <button class="btn-ghost btn-share" id="btnSaveImg">保存成图片，直接发朋友圈</button>
+      <button class="btn-ghost" id="btnCopy">复制我的专属文案</button>
+      <button class="btn-ghost" id="btnRetry">重新测一次</button>
+    </div>
+    <p class="foot">仅供娱乐 · 养猫之前，请先确认自己能负责它的一生</p>
+  </section>
+
+</div>
+
+<!-- 分享图片弹窗 -->
+<div class="modal" id="modal">
+  <div class="modal-in">
+    <img id="shareImg" alt="我的猫系人格">
+    <p>手机端长按图片保存 · 电脑端右键保存</p>
+    <div class="row">
+      <button class="m-close" id="mClose">关闭</button>
+      <button class="m-save" id="mSave">下载图片</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= 数据：题目 =================
+   每个选项给 6 个维度加分：
+   E 活力 / A 亲密 / Q 脑洞 / R 精致 / T 情绪 / W 独立
+================================================ */
+const QUESTIONS = [
+  {q:"如果把你的一天打包成一份外卖，会是哪一份？",o:[
+    {t:"三菜一汤荤素搭配，米饭刚好一碗",s:{R:2,A:1}},
+    {t:"一整只烤鸡配两瓶可乐，吃到扶墙",s:{E:2,Q:1}},
+    {t:"九宫格小份拼盘，摆盘必须好看",s:{R:2,T:1}},
+    {t:"一份超大份炸物拼盘，快乐就完事",s:{E:2,Q:2}}
+  ]},
+  {q:"窗外突然下起大雨，你的第一反应是？",o:[
+    {t:"太好了，终于有正当理由不出门",s:{T:1,R:1}},
+    {t:"趴在窗边看雨，可以发半小时呆",s:{T:2,R:1}},
+    {t:"立刻拍一段发群里：快看这雨！",s:{A:2,Q:1}},
+    {t:"直接冲出去踩水，淋湿也开心",s:{E:2,Q:1}}
+  ]},
+  {q:"在群聊里，你通常是那个？",o:[
+    {t:"潜水员，默默看完所有消息",s:{W:2,T:1}},
+    {t:"话题发动机，一天能发99+",s:{A:2,E:1}},
+    {t:"只在有人吵起来时出来打圆场",s:{A:2,R:1}},
+    {t:"表情包和抽象梗的批发商",s:{Q:2,A:1}}
+  ]},
+  {q:"周五晚上九点，你多半在？",o:[
+    {t:"已经躺平，被子是我的壳",s:{T:2,R:1}},
+    {t:"还在改第八版方案，改完就睡",s:{E:2,R:1}},
+    {t:"在超市挑水果，认真比对每一颗",s:{R:2,W:1}},
+    {t:"在楼下慢慢散步，顺便看别人遛狗",s:{T:2,W:1}}
+  ]},
+  {q:"你手机相册里存得最多的是？",o:[
+    {t:"食物，尤其是刚上桌那一张",s:{A:1,R:1}},
+    {t:"天空、云、路边的花和猫",s:{R:2,T:2}},
+    {t:"自拍、合照、和朋友的合影",s:{A:2,T:1}},
+    {t:"截图：待办、攻略、表情包",s:{Q:2,W:1}}
+  ]},
+  {q:"走进超市，你最可能干的事是？",o:[
+    {t:"直奔货架，买完就走，绝不闲逛",s:{E:2,W:1}},
+    {t:"挨个看配料表，还要比个价",s:{R:2,Q:1}},
+    {t:"逛着逛着，推车里多了一堆没用的",s:{Q:2,E:1}},
+    {t:"专门去试吃区，能试的都试一遍",s:{A:2,Q:1}}
+  ]},
+  {q:"突然多出三天假，你会？",o:[
+    {t:"睡到自然醒，剩下时间继续睡",s:{T:2,R:1}},
+    {t:"立刻订票，去哪儿都行",s:{E:2,W:2}},
+    {t:"在家收拾房间、洗衣服、换床单",s:{R:2,A:1}},
+    {t:"约人吃饭，三天排得满满当当",s:{A:2,E:2}}
+  ]},
+  {q:"你走进一片没去过的森林，第一件事是？",o:[
+    {t:"深呼吸，站着听风的声音",s:{T:2,W:2}},
+    {t:"找一条小路，看看它通向哪",s:{Q:2,E:1}},
+    {t:"先拍照，这个光线绝了",s:{R:2,A:1}},
+    {t:"开始琢磨：这里会不会有野生动物",s:{Q:2,T:1}}
+  ]},
+  {q:"如果朋友形容你是一种天气，那是？",o:[
+    {t:"阴天，安静但不冷",s:{T:2,W:1}},
+    {t:"大晴天，走到哪儿亮到哪儿",s:{A:2,E:2}},
+    {t:"雷阵雨，来得快去得也快",s:{T:2,E:1}},
+    {t:"秋高气爽，舒服但不黏人",s:{R:2,W:1}}
+  ]},
+  {q:"被人当面夸好看／厉害，你心里在想？",o:[
+    {t:"表面淡定，其实已经开心到转圈",s:{T:2,A:1}},
+    {t:"真的吗？你是不是有事求我",s:{Q:2,W:1}},
+    {t:"谢谢，我也这么觉得",s:{E:1,A:2}},
+    {t:"有点不好意思，赶紧换个话题",s:{T:2,W:1}}
+  ]},
+  {q:"你的社交电量是哪种型号？",o:[
+    {t:"满格，越聊越精神",s:{A:2,E:2}},
+    {t:"两小时耗尽，必须回家充电",s:{W:2,T:1}},
+    {t:"看人，对味了能聊到天亮",s:{A:2,Q:1}},
+    {t:"电量低但我硬撑，不想扫兴",s:{T:2,A:1}}
+  ]},
+  {q:"半夜三点睡不着，你在干嘛？",o:[
+    {t:"刷手机，从美食刷到宇宙未解之谜",s:{Q:2,E:1}},
+    {t:"回想三年前那句说错的话",s:{T:2,R:1}},
+    {t:"干脆起来做点事，反正也睡不着",s:{E:2,W:1}},
+    {t:"躺着闭眼，假装自己已经睡了",s:{T:1,R:2}}
+  ]},
+  {q:"你最拿手的「隐藏技能」是？",o:[
+    {t:"三分钟把乱房间变整齐",s:{R:2,E:1}},
+    {t:"一眼看出谁跟谁关系微妙",s:{Q:2,T:1}},
+    {t:"陌生场合五分钟交到朋友",s:{A:2,E:1}},
+    {t:"一个人待着也完全不觉得无聊",s:{W:2,T:1}}
+  ]},
+  {q:"朋友送你一个新出的电子产品，你？",o:[
+    {t:"不看说明书，直接上手乱按",s:{E:2,Q:2}},
+    {t:"说明书看完才开机，一步步来",s:{R:2,T:1}},
+    {t:"立刻发消息：这个到底怎么用",s:{A:2,Q:1}},
+    {t:"放桌上，等哪天有空再说",s:{W:2,R:1}}
+  ]},
+  {q:"你房间的日常状态更接近？",o:[
+    {t:"东西多，但我清楚每样在哪",s:{Q:2,E:1}},
+    {t:"一切归位，桌面不能有一点灰",s:{R:2,W:1}},
+    {t:"有点乱，但坐着特别舒服",s:{T:1,A:1}},
+    {t:"极简，看着清爽最重要",s:{R:2,W:1}}
+  ]},
+  {q:"排队两小时还没轮到你，你？",o:[
+    {t:"一边排一边跟旁边人聊起来了",s:{A:2,E:1}},
+    {t:"默默刷手机，时间也就过去了",s:{W:1,T:1}},
+    {t:"开始研究这家店到底为什么这么慢",s:{Q:2,R:1}},
+    {t:"忍着，但心里已经演了八百遍",s:{T:2,Q:1}}
+  ]},
+  {q:"如果能变成一件家具，你想当？",o:[
+    {t:"一张大沙发，谁都想躺上来",s:{A:2,T:1}},
+    {t:"一盏落地灯，安静照着角落",s:{T:2,R:2}},
+    {t:"一个抽屉，装满小秘密",s:{Q:2,W:1}},
+    {t:"一张书桌，专门用来干正事",s:{E:2,R:1}}
+  ]},
+  {q:"墙上出现一只不认识的小虫，你？",o:[
+    {t:"尖叫，然后立刻找人帮忙",s:{T:2,A:1}},
+    {t:"冷静拿纸杯扣住，放生窗外",s:{R:2,W:1}},
+    {t:"拍照发群里：谁认识这是什么",s:{Q:2,A:1}},
+    {t:"直接上手，这有什么好怕的",s:{E:2,W:2}}
+  ]},
+  {q:"你理想中的旅行长什么样？",o:[
+    {t:"去山里住几天，最好没信号",s:{W:2,T:2}},
+    {t:"城市漫步，一天走两万步",s:{E:2,Q:1}},
+    {t:"找个海边酒店，躺着看海",s:{T:1,R:1,A:1}},
+    {t:"行程排满，一天打卡八个地方",s:{E:2,A:1}}
+  ]},
+  {q:"有人在你前面插队，你会？",o:[
+    {t:"直接说：不好意思，队尾在后面",s:{E:2,A:1}},
+    {t:"算了，多一个人也没多久",s:{W:1,T:1}},
+    {t:"用眼神盯着他，直到他回头",s:{Q:2,T:2}},
+    {t:"跟旁边人小声吐槽两句",s:{A:2,Q:1}}
+  ]},
+  {q:"加班到深夜回家，你最想做的事是？",o:[
+    {t:"洗个热水澡，然后倒头就睡",s:{R:1,T:1}},
+    {t:"点份宵夜，奖励自己活着回来",s:{E:1,A:1}},
+    {t:"在楼下坐十分钟，先不上楼",s:{T:2,W:2}},
+    {t:"打开电脑继续，反正已经开了头",s:{E:2,R:1}}
+  ]},
+  {q:"选一个 emoji 当自己？",o:[
+    {t:"🐟 摸鱼中，勿扰",s:{T:2,W:1}},
+    {t:"🔥 别惹我，我在燃烧",s:{E:2,T:1}},
+    {t:"🌙 白天睡觉，晚上清醒",s:{W:2,T:2}},
+    {t:"🍬 甜一点，日子好过一点",s:{A:2,R:1}}
+  ]}
+];
+
+/* ================= 数据：15 种猫咪 ================= */
+const BREEDS = [
+  {
+    name:"橘猫", emoji:"🍊", pair:["E","A"],
+    tags:["干饭第一名","社牛但佛系","体重是安全感"],
+    slogan:"我不是胖，我是把快乐存起来了。",
+    fit:"你和橘猫的默契写在脸上：看见好吃的眼睛会亮，看见沙发就想摊。别人在卷，你在把日子过得有滋有味，还顺手把气氛变好了。",
+    others:[
+      ["英短蓝猫","适合情绪稳定、作息规律、喜欢慢慢来的人——家里有个不闹的伙伴，日子会特别踏实。"],
+      ["加菲猫","适合「能躺绝不坐」的人，把懒当作一种生活艺术，谁也不催谁。"]
+    ]
+  },
+  {
+    name:"狸花猫", emoji:"🐯", pair:["E","W"],
+    tags:["野路子高手","机灵鬼","自学成才"],
+    slogan:"别看我随便，我认真起来没对手。",
+    fit:"你身上有股野生智慧：不按套路出牌，但总能解决问题。看起来随性，其实心里有本账，关键时刻比谁都稳。",
+    others:[
+      ["挪威森林猫","适合需要空间、热爱户外、讨厌被安排的人——一起去山里待两天就懂了。"],
+      ["阿比西尼亚猫","适合精力过剩、好奇心按不住、一天不动就难受的人。"]
+    ]
+  },
+  {
+    name:"英短蓝猫", emoji:"🐋", pair:["A","W"],
+    tags:["情绪稳定","慢热靠谱","圆润可爱"],
+    slogan:"我不着急，反正终点都一样。",
+    fit:"你是那种「看着就让人安心」的人。不抢话、不抢功，节奏慢但从不掉链子，别人慌的时候，你还在原地稳稳站着。",
+    others:[
+      ["波斯猫","适合讲究生活质感、慢工出细活、愿意为一张好椅子花钱的人。"],
+      ["折耳猫","适合话不多、脾气好、喜欢安静相处的人。"]
+    ]
+  },
+  {
+    name:"布偶猫", emoji:"🎀", pair:["A","R"],
+    tags:["神仙颜值","粘人精","心软到没边"],
+    slogan:"我这么好看，还这么爱你。",
+    fit:"你对人好是本能，被需要的时候会发光。看起来云淡风轻，其实特别在意身边人的情绪，一句「你怎么了」就能让别人卸下防备。",
+    others:[
+      ["银渐层","适合审美在线、爱拍照、走在路上会被回头看的人。"],
+      ["折耳猫","适合喜欢安静陪伴、不需要热闹也能很甜的人。"]
+    ]
+  },
+  {
+    name:"暹罗猫", emoji:"📣", pair:["A","T"],
+    tags:["话痨本痨","戏精上身","情绪外放"],
+    slogan:"我不是话多，我是有话要说。",
+    fit:"你的情绪是开着的：开心要广播，不爽要说清。别人觉得你热闹，其实你只是不想憋着——这种人身边永远不缺人。",
+    others:[
+      ["斯芬克斯猫","适合脑回路清奇、越奇怪越来劲、还特别需要被爱的人。"],
+      ["橘猫","适合一边喊着减肥一边加个鸡腿的人。"]
+    ]
+  },
+  {
+    name:"美短", emoji:"🐈", pair:["E","R"],
+    tags:["皮实耐造","全能选手","反脆弱"],
+    slogan:"摔一跤？我起身还能再跑两圈。",
+    fit:"你的适应力强得离谱，换环境像换件衣服。哪儿都能活，还活得挺好；别人还在适应，你已经混熟了。",
+    others:[
+      ["缅因猫","适合外表有距离感、内心护崽的人，一开口就破功。"],
+      ["阿比西尼亚猫","适合精力旺盛、兴趣一堆、永远在学新东西的人。"]
+    ]
+  },
+  {
+    name:"加菲猫", emoji:"🛋", pair:["Q","T"],
+    tags:["懒学博士","面瘫本人","内心戏丰富"],
+    slogan:"我不是不想动，是动起来太费电。",
+    fit:"你信奉「能躺着绝不站着」，但脑子从来没停过。表面摆烂，内心小剧场天天上映，还总在关键时刻冒出一句金句。",
+    others:[
+      ["橘猫","适合把「吃」当成正经爱好、快乐阈值很低的人。"],
+      ["英短蓝猫","适合喜欢稳定、讨厌变动、需要一个恒温伙伴的人。"]
+    ]
+  },
+  {
+    name:"波斯猫", emoji:"👑", pair:["R","T"],
+    tags:["生活美学","轻微洁癖","贵气天成"],
+    slogan:"我讲究，不是矫情，是尊重生活。",
+    fit:"你对「质感」有执念：杯子要顺手，光线要刚好，床单必须是那个颜色。别人说你挑剔，其实你只是不肯将就。",
+    others:[
+      ["银渐层","适合把生活过成画报、拍照永远构图在线的人。"],
+      ["布偶猫","适合温柔又好看、还特别愿意照顾人的人。"]
+    ]
+  },
+  {
+    name:"缅因猫", emoji:"🐻", pair:["T","W"],
+    tags:["大只但温柔","保护欲强","自带气场"],
+    slogan:"我很大，但我的心更大。",
+    fit:"你在人群里像一根定海神针：不吵不闹，但谁有事都想找你。外表看着有距离感，靠近了才发现超好说话。",
+    others:[
+      ["狸花猫","适合能扛事、动手能力强、不喜欢麻烦别人的人。"],
+      ["挪威森林猫","适合热爱自由、心里装着一片森林的人。"]
+    ]
+  },
+  {
+    name:"斯芬克斯猫", emoji:"👽", pair:["A","Q"],
+    tags:["外星脑回路","超粘人","限量版"],
+    slogan:"我不是奇怪，我是限量版。",
+    fit:"你的思路和别人不在同一条线上，还偏偏说得很有道理。看起来最酷，其实最需要被爱——只要有人懂你，你能黏人黏到对方求饶。",
+    others:[
+      ["暹罗猫","适合表达欲旺盛、情绪写在脸上、藏不住事的人。"],
+      ["阿比西尼亚猫","适合好奇心过剩、看到新东西必须上手的人。"]
+    ]
+  },
+  {
+    name:"折耳猫", emoji:"🍡", pair:["Q","R"],
+    tags:["乖巧懂事","不争不抢","软乎乎"],
+    slogan:"我不吵，但我在。",
+    fit:"你是那种「相处起来零压力」的人：安静、好脾气，存在感不高，但少了你就觉得哪儿不对。你的温柔不响，却很有分量。",
+    others:[
+      ["布偶猫","适合心软、爱照顾人、见不得别人难过的人。"],
+      ["英短蓝猫","适合喜欢安稳日常、对热闹没兴趣的人。"]
+    ]
+  },
+  {
+    name:"银渐层", emoji:"✨", pair:["R","W"],
+    tags:["氛围感拉满","天生上镜","优雅高冷"],
+    slogan:"我不用说话，站着就是画面。",
+    fit:"你对「好看」有天赋，审美在线得毫不费力。别人忙着解释自己，你只需要出现一下，场面就安静了。",
+    others:[
+      ["波斯猫","适合挑剔、讲究、对细节有执念的生活美学家。"],
+      ["布偶猫","适合甜度高、对亲密关系有需求的人。"]
+    ]
+  },
+  {
+    name:"挪威森林猫", emoji:"🌲", pair:["Q","W"],
+    tags:["自由灵魂","户外派","大尾巴"],
+    slogan:"世界这么大，我得去看看。",
+    fit:"你在室内待久了会闷，需要风和空间。独立不代表冷漠——你只是有自己的地图，愿意同行的人，你会带上。",
+    others:[
+      ["狸花猫","适合生存能力强、关键时刻靠得住的人。"],
+      ["缅因猫","适合外表高冷、内心温柔的大朋友。"]
+    ]
+  },
+  {
+    name:"阿比西尼亚猫", emoji:"🌀", pair:["E","Q"],
+    tags:["电量满格","好奇心炸弹","停不下来"],
+    slogan:"坐下来？我还没玩够。",
+    fit:"你的待办清单永远比假期长，兴趣永远比时间多。闲下来反而慌，动起来才舒服——你是那种「一停下来就浑身不对劲」的人。",
+    others:[
+      ["暹罗猫","适合话多、情绪外露、需要即时回应的人。"],
+      ["美短","适合皮实好养、适应力强、到哪都能玩起来的人。"]
+    ]
+  },
+  {
+    name:"矮脚猫", emoji:"🐾", pair:["E","T"],
+    tags:["憨憨可爱","努力型选手","反差萌"],
+    slogan:"腿短怎么了，我一样能到终点。",
+    fit:"你不算天赋型选手，但特别能扛。别人一步到位，你走两步；等你到的时候，别人还在原地纠结要不要出发。",
+    others:[
+      ["加菲猫","适合把慢生活过明白、不跟任何人比的人。"],
+      ["折耳猫","适合温柔、耐心、喜欢细水长流的人。"]
+    ]
+  }
+];
+
+/* ================= 计分 ================= */
+const DIMS = ["E","A","Q","R","T","W"];
+
+// 各维度的「随机作答基线」，用来抵消题目本身带来的天然偏差
+const BASE = {};
+DIMS.forEach(d=>{ BASE[d]=0; });
+QUESTIONS.forEach(q=>{
+  DIMS.forEach(d=>{
+    let t = 0;
+    q.o.forEach(o=>{ t += (o.s[d]||0); });
+    BASE[d] += t / q.o.length;
+  });
+});
+const TOTBASE = DIMS.reduce((a,d)=>a+BASE[d], 0);
+
+function calcResult(answers){
+  // 1. 累加六个维度的原始分
+  const raw = {}; DIMS.forEach(d=>raw[d]=0);
+  answers.forEach((idx,i)=>{
+    const s = QUESTIONS[i].o[idx].s;
+    for(const k in s) raw[k] = (raw[k]||0) + s[k];
+  });
+
+  // 2. 换算成「相对强度」，并把最强的一项归一为 1
+  const rel = {};
+  DIMS.forEach(d=>{ rel[d] = BASE[d] ? (raw[d]/TOTBASE) / (BASE[d]/TOTBASE) : 1; });
+  const maxRel = Math.max(0.001, ...DIMS.map(d=>rel[d]));
+  const score = {};
+  DIMS.forEach(d=>{ score[d] = rel[d]/maxRel; });
+
+  // 3. 每种猫由两种气质构成，两种都在线就最像
+  const list = BREEDS.map(b=>{
+    const [x,y] = b.pair;
+    const s = score[x] * score[y];
+    // 用三次方拉开差距，让适配度看起来更有区分度
+    const pct = Math.max(70, Math.min(99, Math.round(70 + s*s*s*29)));
+    return {breed:b, score:s, pct};
+  });
+  list.sort((a,b)=> b.score - a.score || b.pct - a.pct);
+  return list; // [0] 是最匹配
+}
+
+/* ================= 状态 ================= */
+const answers = new Array(QUESTIONS.length).fill(null);
+let idx = 0;
+let current = null; // 当前结果
+
+const $ = id => document.getElementById(id);
+const screenGate = $("screenGate");
+const screenStart = $("screenStart"), screenQuiz = $("screenQuiz"), screenResult = $("screenResult");
+
+function show(el){
+  [screenGate,screenStart,screenQuiz,screenResult].forEach(s=>s.classList.remove("active"));
+  el.classList.add("active");
+  window.scrollTo({top:0,behavior:"instant"});
+}
+
+/* ================= 验证码门禁 =================
+   码池只存哈希，页面源码里看不到明文验证码
+================================================ */
+const UNLOCK_KEY = "catTestUnlocked_v1";
+
+function hashCode(s){
+  let x = 0x9e3779b9;
+  const str = "cat#" + s;
+  for(let i=0;i<str.length;i++){
+    x ^= str.charCodeAt(i);
+    x = Math.imul(x, 0x85ebca6b);
+    x ^= x >>> 13;
+  }
+  x = Math.imul(x, 0xc2b2ae35);
+  x ^= x >>> 16;
+  return (x >>> 0).toString(36);
+}
+
+const CODE_HASHES = ["1w8c0d7"];  // 通用码
+
+function shakeCode(){
+  const inp = $("codeInput");
+  inp.classList.remove("err");
+  void inp.offsetWidth;
+  inp.classList.add("err");
+}
+
+function unlock(){
+  const inp = $("codeInput");
+  const msg = $("gmsg");
+  const v = (inp.value || "").replace(/[\s\-]/g, "").toUpperCase();
+
+  if(v.length < 4){ msg.textContent = "请输入完整的验证码"; shakeCode(); return; }
+  if(CODE_HASHES.indexOf(hashCode(v)) > -1){
+    msg.textContent = "";
+    inp.classList.remove("err");
+    try{ localStorage.setItem(UNLOCK_KEY, "1"); }catch(e){}
+    show(screenStart);
+  }else{
+    msg.textContent = "验证码不对，请核对后重试";
+    shakeCode();
+  }
+}
+
+$("btnUnlock").addEventListener("click", unlock);
+$("codeInput").addEventListener("keydown", e=>{ if(e.key === "Enter") unlock(); });
+$("codeInput").addEventListener("input", ()=>{
+  $("gmsg").textContent = "";
+  $("codeInput").classList.remove("err");
+});
+
+/* ================= 答题渲染 ================= */
+function renderQ(){
+  const q = QUESTIONS[idx];
+  $("curNum").textContent = idx+1;
+  $("qnum").textContent = "QUESTION " + String(idx+1).padStart(2,"0");
+  $("qtext").textContent = q.q;
+  $("fill").style.width = ((idx)/QUESTIONS.length*100) + "%";
+
+  const answered = answers.filter(a=>a!==null).length;
+  $("count").textContent = "已答 " + answered + " 题";
+
+  const box = $("opts");
+  box.innerHTML = "";
+  q.o.forEach((o,i)=>{
+    const b = document.createElement("button");
+    b.className = "opt" + (answers[idx]===i ? " on" : "");
+    b.type = "button";
+    b.innerHTML = '<span class="k">' + "ABCD"[i] + '</span><span>' + o.t + '</span>';
+    b.addEventListener("click", ()=> pick(i));
+    box.appendChild(b);
+  });
+
+  $("btnBack").disabled = idx===0;
+  // 卡片重放动画
+  const card = document.querySelector(".qcard");
+  card.style.animation = "none";
+  void card.offsetWidth;
+  card.style.animation = "rise .34s cubic-bezier(.22,.8,.3,1)";
+}
+
+let locking = false;
+function pick(i){
+  if(locking) return;
+  locking = true;
+  answers[idx] = i;
+
+  const nodes = document.querySelectorAll(".opt");
+  nodes.forEach((n,k)=> n.classList.toggle("on", k===i));
+
+  $("fill").style.width = ((idx+1)/QUESTIONS.length*100) + "%";
+  $("count").textContent = "已答 " + answers.filter(a=>a!==null).length + " 题";
+
+  setTimeout(()=>{
+    locking = false;
+    if(idx < QUESTIONS.length-1){
+      idx++;
+      renderQ();
+    }else{
+      finish();
+    }
+  }, 240);
+}
+
+$("btnBack").addEventListener("click", ()=>{
+  if(idx>0){ idx--; renderQ(); }
+});
+
+$("btnStart").addEventListener("click", ()=>{
+  idx = 0;
+  answers.fill(null);
+  show(screenQuiz);
+  renderQ();
+});
+
+/* ================= 出结果 ================= */
+function finish(){
+  const list = calcResult(answers);
+  current = {top:list[0], alts:[list[1],list[2]]};
+  renderResult();
+  show(screenResult);
+}
+
+function renderResult(){
+  const {top,alts} = current;
+  const b = top.breed;
+
+  $("resultBox").innerHTML = `
+    <div class="hero">
+      <div class="hero-emoji">${b.emoji}</div>
+      <div class="hero-name">${b.name}<span>你的猫系人格</span></div>
+      <div class="ring" style="--p:${top.pct}"><i>${top.pct}%<small>适配度</small></i></div>
+      <div class="ring-tip">这相似度，多少有点过分了</div>
+      <div class="slogan">「${b.slogan}」</div>
+    </div>
+
+    <div class="block">
+      <h3>你的个人标签</h3>
+      <div class="tags">${b.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
+    </div>
+
+    <div class="block">
+      <h3>你和${b.name}的适配度</h3>
+      <p>${top.pct}% 匹配。这个数字的意思是：你身上那点说不清的气质，跟它几乎一模一样。<br>不只是「像」，是那种养了之后会被邻居说「你俩真像」的程度。</p>
+      <div class="alt">
+        ${alts.map(a=>`<div><b>${a.breed.emoji} ${a.breed.name}</b>${a.pct}% 备选</div>`).join("")}
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>为什么是它</h3>
+      <p>${b.fit}</p>
+    </div>
+
+    <div class="block">
+      <h3>其他猫咪都在等谁</h3>
+      <div class="others">
+        ${b.others.map(o=>`<div class="other"><b>${o[0]}</b><span>${o[1]}</span></div>`).join("")}
+      </div>
+    </div>
+  `;
+}
+
+/* ================= 复制文案 ================= */
+function shareText(){
+  const {top} = current;
+  const b = top.breed;
+  return `我的猫系人格是「${b.name}」${b.emoji}\n` +
+         `适配度 ${top.pct}%｜${b.tags.join(" · ")}\n` +
+         `「${b.slogan}」\n` +
+         `来测测你适合养什么品种的猫咪 →`;
+}
+
+$("btnCopy").addEventListener("click", async ()=>{
+  const text = shareText();
+  try{
+    await navigator.clipboard.writeText(text);
+    toast("文案已复制，去粘贴吧～");
+  }catch(e){
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    toast("文案已复制，去粘贴吧～");
+  }
+});
+
+/* ================= 生成分享图（原生 canvas，无外部依赖） ================= */
+function makeShareImage(){
+  const {top} = current;
+  const b = top.breed;
+  const W = 750, H = 1080, dpr = 2;
+  const cv = document.createElement("canvas");
+  cv.width = W*dpr; cv.height = H*dpr;
+  const ctx = cv.getContext("2d");
+  ctx.scale(dpr,dpr);
+
+  // 背景
+  const g = ctx.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,"#FFF1E9"); g.addColorStop(.5,"#FBF4FF"); g.addColorStop(1,"#E9F8F3");
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+
+  // 装饰圆
+  ctx.fillStyle = "rgba(255,180,155,.28)";
+  ctx.beginPath(); ctx.arc(90,90,110,0,7); ctx.fill();
+  ctx.fillStyle = "rgba(169,227,211,.30)";
+  ctx.beginPath(); ctx.arc(690,960,130,0,7); ctx.fill();
+
+  // 白卡
+  const pad = 56;
+  roundRect(ctx, pad, 60, W-pad*2, H-140, 40);
+  ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.fill();
+
+  const cx = W/2;
+
+  // 顶部小字
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#B9B2C6";
+  ctx.font = "500 20px 'PingFang SC','Microsoft YaHei',sans-serif";
+  ctx.fillText("我的猫系人格", cx, 140);
+
+  // emoji
+  ctx.font = "88px 'Apple Color Emoji','Segoe UI Emoji',sans-serif";
+  ctx.fillText(b.emoji, cx, 250);
+
+  // 名字
+  ctx.fillStyle = "#3C3849";
+  ctx.font = "800 52px 'PingFang SC','Microsoft YaHei',sans-serif";
+  ctx.fillText(b.name, cx, 330);
+
+  // 适配度
+  ctx.fillStyle = "#FF8E77";
+  ctx.font = "800 34px 'PingFang SC','Microsoft YaHei',sans-serif";
+  ctx.fillText("适配度 " + top.pct + "%", cx, 386);
+
+  // 进度条
+  const bw = 420, bx = cx-bw/2, by = 416;
+  roundRect(ctx, bx, by, bw, 14, 7); ctx.fillStyle="#F1EDF7"; ctx.fill();
+  roundRect(ctx, bx, by, bw*top.pct/100, 14, 7);
+  const bg2 = ctx.createLinearGradient(bx,0,bx+bw,0);
+  bg2.addColorStop(0,"#FFC2B0"); bg2.addColorStop(1,"#9FE3D2");
+  ctx.fillStyle = bg2; ctx.fill();
+
+  // 标签
+  let ty = 486;
+  ctx.font = "700 24px 'PingFang SC','Microsoft YaHei',sans-serif";
+  const tagW = b.tags.map(t=> ctx.measureText(t).width + 44);
+  const totalW = tagW.reduce((a,c)=>a+c,0) + 16*(b.tags.length-1);
+  let tx = cx - totalW/2;
+  b.tags.forEach((t,i)=>{
+    roundRect(ctx, tx, ty-30, tagW[i], 46, 23);
+    ctx.fillStyle = "#FFF2EC"; ctx.fill();
+    ctx.fillStyle = "#8A6B60";
+    ctx.textAlign = "center";
+    ctx.fillText(t, tx+tagW[i]/2, ty+2);
+    tx += tagW[i]+16;
+  });
+
+  // slogan
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#5C5570";
+  ctx.font = "600 28px 'PingFang SC','Microsoft YaHei',sans-serif";
+  wrapText(ctx, "「"+b.slogan+"」", cx, 600, 500, 46);
+
+  // 分割线
+  ctx.strokeStyle = "#EFEBF5"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(120, 730); ctx.lineTo(W-120, 730); ctx.stroke();
+
+  // 三行亮点
+  ctx.fillStyle = "#7C7589";
+  ctx.font = "500 25px 'PingFang SC','Microsoft YaHei',sans-serif";
+  ctx.fillText("22 道题扒出的我，居然真是这样", cx, 790);
+  ctx.fillStyle = "#A9A1B8";
+  ctx.font = "500 23px 'PingFang SC','Microsoft YaHei',sans-serif";
+  ctx.fillText("你呢？测测你适合养什么品种的猫咪", cx, 838);
+
+  // 底部
+  ctx.fillStyle = "#C6BFD2";
+  ctx.font = "500 20px 'PingFang SC','Microsoft YaHei',sans-serif";
+  ctx.fillText("仅供娱乐 · 养猫前请先确认能负责它的一生", cx, 936);
+
+  return cv.toDataURL("image/png");
+}
+
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+
+function wrapText(ctx, text, cx, y, maxW, lh){
+  const chars = text.split("");
+  let line = "", yy = y;
+  chars.forEach(ch=>{
+    const test = line + ch;
+    if(ctx.measureText(test).width > maxW && line){
+      ctx.fillText(line, cx, yy);
+      line = ch; yy += lh;
+    }else{
+      line = test;
+    }
+  });
+  if(line) ctx.fillText(line, cx, yy);
+}
+
+$("btnSaveImg").addEventListener("click", ()=>{
+  if(!current) return;
+  const url = makeShareImage();
+  $("shareImg").src = url;
+  $("modal").classList.add("on");
+});
+$("mClose").addEventListener("click", ()=> $("modal").classList.remove("on"));
+$("modal").addEventListener("click", e=>{ if(e.target.id==="modal") $("modal").classList.remove("on"); });
+$("mSave").addEventListener("click", ()=>{
+  const {top} = current;
+  const a = document.createElement("a");
+  a.href = $("shareImg").src;
+  a.download = "我的猫系人格-" + top.breed.name + ".png";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  toast("已保存，去相册看看～");
+});
+
+/* ================= 重新测试 ================= */
+$("btnRetry").addEventListener("click", ()=>{
+  idx = 0; answers.fill(null); current = null;
+  show(screenStart);
+});
+
+/* ================= 轻提示 ================= */
+let toastTimer = null;
+function toast(msg){
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove("on"), 1800);
+}
+
+/* ================= 启动：已解锁过就直接进标题页 ================= */
+(function(){
+  let ok = false;
+  try{ ok = localStorage.getItem(UNLOCK_KEY) === "1"; }catch(e){}
+  if(ok) show(screenStart);
+})();
+</script>
+</body>
+</html>
